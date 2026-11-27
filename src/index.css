@@ -1,15 +1,93 @@
+@import "@fontsource-variable/archivo/wdth.css";
 @import "tailwindcss";
 
 @theme {
-  --color-background: #05060a;
-  --color-surface: #0b0e17;
-  --color-cyan: #00e5ff;
-  --color-violet: #8b5cf6;
-  --color-blue: #4da6ff;
-  --color-ink: #f5f7fa;
-  --color-muted: #8891a5;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f7f6f2;
+  --color-paper-deep: #eeece5;
+  --color-ink: #141517;
+  --color-ink-soft: #4d5056;
+  --color-rule: #d6d3ca;
+  --color-red: #d4321f;
+  --color-red-deep: #b02716;
+  --color-red-ink: #b42a18;
+  --color-on-red: #ffffff;
+  --color-on-red-soft: #fde3df;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-body {
-  @apply bg-background text-ink antialiased;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    scrollbar-color: var(--color-ink-soft) var(--color-paper-deep);
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 0;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-red);
+    color: var(--color-on-red);
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-red);
+    outline-offset: 3px;
+  }
+
+  .on-red :focus-visible {
+    outline-color: var(--color-on-red);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@utility display {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+@utility wide {
+  font-stretch: 112%;
+}
+
+@utility figures {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,27 +1,29 @@
 import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import About from './components/About'
+import Cover from './components/Cover'
+import Profile from './components/Profile'
+import Experience from './components/Experience'
 import Projects from './components/Projects'
-import Skills from './components/Skills'
-import Achievements from './components/Achievements'
+import { Skills, Education } from './components/Skills'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
-function App() {
+export default function App() {
   return (
-    <div className="min-h-screen bg-background text-ink">
+    <>
+      <a href="#profile" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
+        Skip to content
+      </a>
       <Navbar />
       <main>
-        <Hero />
-        <About />
+        <Cover />
+        <Profile />
+        <Experience />
         <Projects />
         <Skills />
-        <Achievements />
+        <Education />
         <Contact />
       </main>
       <Footer />
-    </div>
+    </>
   )
 }
-
-export default App
