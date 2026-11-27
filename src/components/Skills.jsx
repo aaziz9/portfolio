@@ -1,15 +1,33 @@
+import { useRef } from 'react'
 import { skills, education } from '../data/content'
+import { gsap, useGSAP, MOTION_OK } from '../lib/motion'
 import Section from './Section'
 
 export function Skills() {
+  const list = useRef(null)
+
+  useGSAP(() => {
+    gsap.matchMedia().add(MOTION_OK, () => {
+      gsap.utils.toArray('.skill-row', list.current).forEach((row) => {
+        gsap.from(row.querySelectorAll('.skill-item'), {
+          autoAlpha: 0,
+          y: 12,
+          stagger: 0.035,
+          duration: 0.7,
+          scrollTrigger: { trigger: row, start: 'top 88%', once: true },
+        })
+      })
+    })
+  }, { scope: list })
+
   return (
     <Section id="skills">
-      <dl className="max-w-5xl">
+      <dl ref={list} className="max-w-5xl">
         {skills.map((s) => (
-          <div key={s.k} className="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-rule py-5 last:border-b sm:grid-cols-[13rem_1fr]">
+          <div key={s.k} className="skill-row grid grid-cols-1 gap-x-8 gap-y-2 border-t border-rule py-4 last:border-b sm:grid-cols-[13rem_1fr] sm:py-5">
             <dt className="wide font-bold">{s.k}</dt>
-            <dd className="flex flex-wrap gap-x-5 gap-y-1.5 text-lg">
-              {s.v.map((item) => <span key={item}>{item}</span>)}
+            <dd className="flex flex-wrap gap-x-4 gap-y-1 sm:gap-x-5 sm:gap-y-1.5 sm:text-lg">
+              {s.v.map((item) => <span key={item} className="skill-item inline-block">{item}</span>)}
             </dd>
           </div>
         ))}

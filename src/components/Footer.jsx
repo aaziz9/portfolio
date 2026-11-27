@@ -7,7 +7,7 @@ const cells = [
 
 export default function Footer() {
   return (
-    <footer className="border-t-2 border-ink">
+    <footer className="relative z-10 border-t-2 border-ink bg-paper">
       <div className="mx-auto max-w-[88rem] px-5 py-10 sm:px-8 lg:px-10">
         <dl className="figures grid grid-cols-2 border border-ink text-sm md:grid-cols-6">
           {cells.map((c, i) => (

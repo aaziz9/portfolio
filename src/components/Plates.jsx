@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
+import { gsap, useGSAP, MOTION_OK } from '../lib/motion'
 
 const ease = [0.16, 1, 0.3, 1]
 const INK = 'var(--color-ink)'
@@ -151,7 +153,7 @@ export function PipelinePlate() {
 
 function Wheel({ cx, cy, r, draw }) {
   return (
-    <g>
+    <g className="rover-wheel" data-c={`${cx} ${cy}`}>
       <motion.circle cx={cx} cy={cy} r={r} fill="var(--color-paper)" stroke={INK} strokeWidth="1.6" {...draw(0.2)} />
       <circle cx={cx} cy={cy} r={r * 0.3} fill="none" stroke={INK} strokeWidth="1.2" />
       {Array.from({ length: 12 }, (_, i) => {
@@ -177,46 +179,84 @@ function Callout({ n, x, y, tx, ty }) {
   )
 }
 
+const still = () => ({})
+
 export function RoverPlate() {
-  const draw = useDraw()
-  const buckets = Array.from({ length: 6 }, (_, i) => i / 5)
+  const draw = still
+  const svg = useRef(null)
   const A = [492, 118]
   const B = [616, 236]
+  const step = [(B[0] - A[0]) / 5, (B[1] - A[1]) / 5]
+  const DRIVE = 300
+
+  useGSAP(() => {
+    gsap.matchMedia().add(MOTION_OK, () => {
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: svg.current, start: 'top 90%', end: 'bottom 35%', scrub: 0.6 },
+      })
+      tl.from('.rover', { x: -DRIVE, duration: 1 }, 0)
+      gsap.utils.toArray('.rover-wheel', svg.current).forEach((w) => {
+        tl.from(w, { rotation: -(DRIVE / 30) * (180 / Math.PI), svgOrigin: w.dataset.c, duration: 1 }, 0)
+      })
+      tl.to('.rover-bucket', { x: step[0], y: step[1], duration: 0.12, repeat: 7 }, 0.75)
+        .from('.rover-load', { scaleY: 0, transformOrigin: '50% 100%', duration: 0.9 }, 0.8)
+        .from('.rover-dust', { opacity: 0, scale: 0.4, transformOrigin: '50% 100%', stagger: 0.05, duration: 0.3 }, 0.8)
+    })
+  }, { scope: svg })
+
   return (
-    <svg viewBox="0 0 760 300" role="img" aria-label="Side elevation of a lunar excavation rover: drive wheels, regolith hopper, sensor mast, and a bucket chain digging into the ground" className="w-full">
+    <svg ref={svg} viewBox="0 0 760 300" role="img" aria-label="Side elevation of a lunar excavation rover: drive wheels, regolith hopper, sensor mast, and a bucket chain digging into the ground" className="w-full overflow-hidden">
       <Arrows />
+      <defs>
+        <clipPath id="hopper"><path d="M271 146L290.5 93H453.5L469 146Z" /></clipPath>
+      </defs>
       <path d="M0 236H560Q590 236 600 248Q616 262 636 248Q646 236 676 236H760V300H0Z" fill="url(#hatch)" />
       <motion.path d="M0 236H560Q590 236 600 248Q616 262 636 248Q646 236 676 236H760" fill="none" stroke={INK} strokeWidth="1.6" {...draw()} />
+      <g fill={RED}>
+        {[[598, 230], [606, 224], [622, 226], [632, 231], [614, 218]].map(([x, y]) => (
+          <rect key={x} className="rover-dust" x={x} y={y} width="3" height="3" />
+        ))}
+      </g>
 
-      <motion.path d="M250 146H500V188H250Z" fill="var(--color-paper)" stroke={INK} strokeWidth="1.6" {...draw(0.1)} />
-      <motion.path d="M270 146L290 92H454L470 146" fill="var(--color-paper)" stroke={INK} strokeWidth="1.6" {...draw(0.2)} />
-      <path d="M296 120H448" stroke={RED} strokeWidth="1.2" />
-      <path d="M294 120L290 132H454L450 120Z" fill="url(#hatch-red)" />
+      <g className="rover">
+        <motion.path d="M250 146H500V188H250Z" fill="var(--color-paper)" stroke={INK} strokeWidth="1.6" {...draw(0.1)} />
+        <motion.path d="M270 146L290 92H454L470 146" fill="var(--color-paper)" stroke={INK} strokeWidth="1.6" {...draw(0.2)} />
+        <g clipPath="url(#hopper)">
+          <rect className="rover-load" x="268" y="112" width="204" height="34" fill="url(#hatch-red)" />
+        </g>
 
-      <motion.path d="M330 92V46" stroke={INK} strokeWidth="1.6" {...draw(0.3)} />
-      <rect x="316" y="30" width="30" height="16" fill="var(--color-paper)" stroke={INK} strokeWidth="1.4" />
-      <circle cx="340" cy="38" r="4" fill={INK} />
+        <motion.path d="M330 92V46" stroke={INK} strokeWidth="1.6" {...draw(0.3)} />
+        <rect x="316" y="30" width="30" height="16" fill="var(--color-paper)" stroke={INK} strokeWidth="1.4" />
+        <circle cx="340" cy="38" r="4" fill={INK} />
 
-      <Wheel cx={295} cy={204} r={30} draw={draw} />
-      <Wheel cx={455} cy={204} r={30} draw={draw} />
+        <Wheel cx={295} cy={204} r={30} draw={draw} />
+        <Wheel cx={455} cy={204} r={30} draw={draw} />
 
-      <path d={`M470 146L${A[0]} ${A[1]}M500 170L${A[0] + 14} ${A[1] + 14}`} stroke={INK} strokeWidth="1.6" />
-      <motion.path d={`M${A[0]} ${A[1]}L${B[0]} ${B[1]}`} stroke={RED} strokeWidth="2.4" {...draw(0.4)} />
-      <motion.path d={`M${A[0] - 9} ${A[1] + 10}L${B[0] - 9} ${B[1] + 10}`} stroke={RED} strokeWidth="1.2" {...draw(0.5)} />
-      {buckets.map((t) => {
-        const x = A[0] + (B[0] - A[0]) * t
-        const y = A[1] + (B[1] - A[1]) * t
-        return <path key={t} d={`M${x} ${y}l12 -12l8 8l-12 12z`} fill="var(--color-paper)" stroke={RED} strokeWidth="1.3" />
-      })}
-      <circle cx={A[0]} cy={A[1]} r="7" fill="var(--color-paper)" stroke={RED} strokeWidth="1.6" />
-      <circle cx={B[0]} cy={B[1]} r="7" fill="var(--color-paper)" stroke={RED} strokeWidth="1.6" />
+        <path d={`M470 146L${A[0]} ${A[1]}M500 170L${A[0] + 14} ${A[1] + 14}`} stroke={INK} strokeWidth="1.6" />
+        <motion.path d={`M${A[0]} ${A[1]}L${B[0]} ${B[1]}`} stroke={RED} strokeWidth="2.4" {...draw(0.4)} />
+        <motion.path d={`M${A[0] - 9} ${A[1] + 10}L${B[0] - 9} ${B[1] + 10}`} stroke={RED} strokeWidth="1.2" {...draw(0.5)} />
+        {[0, 1, 2, 3, 4].map((k) => (
+          <path
+            key={k}
+            className="rover-bucket"
+            d={`M${A[0] + step[0] * k} ${A[1] + step[1] * k}l12 -12l8 8l-12 12z`}
+            fill="var(--color-paper)"
+            stroke={RED}
+            strokeWidth="1.3"
+          />
+        ))}
+        <circle cx={A[0]} cy={A[1]} r="7" fill="var(--color-paper)" stroke={RED} strokeWidth="1.6" />
+        <circle cx={B[0]} cy={B[1]} r="7" fill="var(--color-paper)" stroke={RED} strokeWidth="1.6" />
 
-      <Callout n="1" x={560} y={180} tx={640} ty={150} />
-      <Callout n="2" x={380} y={106} tx={400} ty={56} />
-      <Callout n="3" x={331} y={64} tx={250} ty={40} />
-      <Callout n="4" x={455} y={204} tx={540} ty={276} />
+        <Callout n="1" x={560} y={180} tx={640} ty={150} />
+        <Callout n="2" x={380} y={106} tx={400} ty={56} />
+        <Callout n="3" x={331} y={64} tx={250} ty={40} />
+        <Callout n="4" x={455} y={204} tx={540} ty={276} />
+      </g>
 
       <g fontSize="11.5" fill={INK}>
+        <rect x="590" y="18" width="160" height="100" fill="var(--color-paper)" />
         <text x="600" y="34" fontWeight="700" letterSpacing="0.06em">KEY</text>
         <text x="600" y="54">1  Bucket chain</text>
         <text x="600" y="72">2  Regolith hopper</text>

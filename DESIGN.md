@@ -35,9 +35,17 @@ The colour strategy is "committed". Red owns the whole first viewport; after tha
 
 ## Motion
 
-- Cover: the survey contours reveal with a left-to-right scan mask (1.8 s, expo-out), then the rover route draws in.
-- Plates: line work traces in once (`pathLength`) when the plate scrolls into view.
-- Text never animates in. `prefers-reduced-motion` shows everything at rest.
+GSAP 3 (ScrollTrigger, SplitText) with Lenis smooth scrolling, all set up in `src/lib/motion.js`. Every GSAP effect sits inside `gsap.matchMedia('(prefers-reduced-motion: no-preference)')`, so with reduced motion the page is static and scrolls natively.
+
+- **Cover:** the name rises letter by letter from line masks, then the lead, CTAs and spec rule follow. The survey contours reveal with a scan sweep (Framer Motion). Scrolling past the cover pins it, and the paper Profile page slides over it like a turned page while the cover shrinks and darkens.
+- **Navigation:** a red progress rule under the nav bar tracks how far down the page you are.
+- **Sections:** each 2px section rule draws in from the left and the section number rises from its mask, once.
+- **Profile:** the lead paragraph darkens word by word as you read down (scrubbed); the Record rows slide in.
+- **Experience:** a red line fills down the timeline as you scroll, and each job's node turns red when the line reaches it.
+- **Lunabotics plate:** the rover drives in from the left with wheels rotating to match the distance, then the bucket chain cycles, regolith kicks up and the hopper fills. All of it is scrubbed to scroll.
+- **Other plates:** line work traces in once when the plate scrolls into view (Framer Motion).
+- **Skills and Contact:** skill items stagger in row by row; the contact email rises letter by letter.
+- **Hover:** controls never move themselves; a child (such as the download arrow) carries the motion.
 
 ## Rules
 

@@ -21,7 +21,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 6.5rem;
+
+    @media (width >= 64rem) {
+      scroll-padding-top: 4.5rem;
+    }
     scrollbar-color: var(--color-ink-soft) var(--color-paper-deep);
   }
 
