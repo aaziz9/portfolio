@@ -138,10 +138,11 @@ export const game = {
 }
 
 export const skills = [
-  { k: 'Programming', v: ['Python', 'SQL', 'C#', 'C++', 'C', 'Java', 'JavaScript', 'HTML'] },
+  { k: 'Programming', v: ['Python', 'SQL', 'C#', 'C++', 'C', 'Java', 'JavaScript', 'HTML / CSS'] },
   { k: 'Data engineering', v: ['ETL', 'Informatica', 'Greenplum', 'Cloudera', 'ClickHouse', 'OpenTelemetry', 'SigNoz', 'Power BI'] },
-  { k: 'Data and ML', v: ['pandas', 'scikit-learn', 'XGBoost', 'SHAP', 'Streamlit', 'Google Text Bison'] },
-  { k: 'Tools', v: ['FastAPI', 'SQLAlchemy', 'Docker', 'Git', 'Jira', 'Confluence', 'Unity'] },
+  { k: 'Data and ML', v: ['pandas', 'NumPy', 'scikit-learn', 'XGBoost', 'SHAP', 'statsmodels', 'Prophet', 'Plotly', 'Matplotlib', 'Seaborn', 'Jupyter', 'Streamlit', 'Google Text Bison'] },
+  { k: 'APIs and backend', v: ['FastAPI', 'Uvicorn', 'Pydantic', 'SQLAlchemy', 'REST APIs', 'OAuth 2.0 / OpenID Connect', 'Microsoft Graph API', 'Gmail API'] },
+  { k: 'Tools', v: ['Docker', 'Docker Compose', 'Git', 'pytest', 'Linux', 'Jira', 'Confluence', 'Unity'] },
   { k: 'Spoken', v: ['Arabic (native)', 'English (fluent)'] },
 ]
 
@@ -152,8 +153,6 @@ export const education = {
   coursework: ['Data Structures', 'Operating Systems Design', 'Database Systems', 'Computer Architecture', 'Network Design', 'Computer Graphics Algorithms'],
   courses: [
     { name: 'Microsoft Azure Machine Learning', year: '2025' },
-    { name: 'Introduction to Data Engineering', year: '2025' },
-    { name: 'Generative AI: Prompt Engineering Basics', year: '2025' },
     { name: 'IELTS 6.5, British Council', year: '2016' },
   ],
 }
