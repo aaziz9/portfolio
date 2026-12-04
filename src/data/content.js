@@ -1,4 +1,4 @@
-export const CV_URL = '/cv/Abdulaziz_Al_Badi_CV.pdf'
+export const CV_URL = `${import.meta.env.BASE_URL}cv/Abdulaziz_Al_Badi_CV.pdf`
 export const EMAIL = 'abdulaziz1998@live.com'
 
 export const links = {
