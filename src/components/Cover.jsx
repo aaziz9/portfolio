@@ -12,7 +12,7 @@ export default function Cover() {
     mm.add(MOTION_OK, () => {
       const intro = gsap.timeline({ defaults: { duration: 1.1 } })
       SplitText.create('.cover-name', {
-        type: 'lines,chars',
+        type: 'lines,words,chars',
         mask: 'lines',
         autoSplit: true,
         onSplit: (split) => gsap.from(split.chars, { yPercent: 108, stagger: 0.028, duration: 1.1 }),
@@ -43,7 +43,7 @@ export default function Cover() {
       <div aria-hidden className="cover-shade pointer-events-none absolute inset-0 z-10 bg-[#2a0904] opacity-0" />
       <div className="cover-inner mx-auto grid max-w-[88rem] grid-cols-1 gap-x-8 px-5 pt-10 sm:px-8 sm:pt-14 lg:min-h-[calc(100svh-3.6rem)] lg:grid-cols-12 lg:grid-rows-[1fr_auto] lg:px-10 lg:pt-16">
         <div className="flex flex-col justify-center lg:col-span-7">
-          <h1 className="cover-name display text-[clamp(3.4rem,10.5vw,6rem)]">
+          <h1 className="cover-name display text-[clamp(3.4rem,10.5vw,6rem)] lg:text-[clamp(4rem,9vw,6rem)]">
             Abdulaziz
             <br />
             Al Badi
