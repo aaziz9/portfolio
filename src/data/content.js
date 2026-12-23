@@ -152,7 +152,6 @@ export const education = {
   year: '2022',
   coursework: ['Data Structures', 'Operating Systems Design', 'Database Systems', 'Computer Architecture', 'Network Design', 'Computer Graphics Algorithms'],
   courses: [
-    { name: 'Microsoft Azure Machine Learning', year: '2025' },
     { name: 'IELTS 6.5, British Council', year: '2016' },
   ],
 }
